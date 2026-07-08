@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+casabot.db
+.venv/
+venv/
