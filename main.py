@@ -1605,37 +1605,49 @@ async def avvia_scheduler(app):
 
     print("Scheduler avviato: controllo alert ogni giorno alle 09:00.")
 
-crea_database()
+def crea_telegram_app(avvia_scheduler_attivo=True):
+    builder = Application.builder().token(TOKEN)
 
-app = Application.builder().token(TOKEN).post_init(avvia_scheduler).build()
+    if avvia_scheduler_attivo:
+        builder = builder.post_init(avvia_scheduler)
 
-app.add_handler(CommandHandler("start", start))
-app.add_handler(CommandHandler("help", help_command))
-app.add_handler(CommandHandler("analisi", analisi))
-app.add_handler(CommandHandler("aggiungi", aggiungi))
-app.add_handler(CommandHandler("storico", storico))
-app.add_handler(CommandHandler("ltv", ltv))
-app.add_handler(CommandHandler("rata", rata))
-app.add_handler(CommandHandler("scenario", scenario))
-app.add_handler(CommandHandler("sostenibilita", sostenibilita))
-app.add_handler(CommandHandler("profilo", profilo))
-app.add_handler(CommandHandler("salvaprofilo", salvaprofilo))
-app.add_handler(CommandHandler("mioprofilo", mioprofilo))
-app.add_handler(CommandHandler("aggiornatasso", aggiornatasso))
-app.add_handler(CommandHandler("salvazona", salvazona))
-app.add_handler(CommandHandler("miazona", miazona))
-app.add_handler(CommandHandler("salvamercato", salvamercato))
-app.add_handler(CommandHandler("mercato", mercato))
-app.add_handler(CommandHandler("conviene", conviene))
-app.add_handler(CommandHandler("aggiornaprezzozona", aggiornaprezzozona))
-app.add_handler(CommandHandler("storicomercato", storicomercato))
-app.add_handler(CommandHandler("trendmercato", trendmercato))
-app.add_handler(CommandHandler("aggiornamercato", aggiornamercato))
-app.add_handler(CommandHandler("salvasoglia", salvasoglia))
-app.add_handler(CommandHandler("miasoglia", miasoglia))
-app.add_handler(CommandHandler("checkalert", checkalert))
-app.add_handler(CommandHandler("testalert", testalert))
+    app = builder.build()
 
-print("CasaBot avviato!")
+    app.add_handler(CommandHandler("start", start))
+    app.add_handler(CommandHandler("help", help_command))
+    app.add_handler(CommandHandler("analisi", analisi))
+    app.add_handler(CommandHandler("conviene", conviene))
+    app.add_handler(CommandHandler("aggiungi", aggiungi))
+    app.add_handler(CommandHandler("storico", storico))
+    app.add_handler(CommandHandler("ltv", ltv))
+    app.add_handler(CommandHandler("rata", rata))
+    app.add_handler(CommandHandler("scenario", scenario))
+    app.add_handler(CommandHandler("sostenibilita", sostenibilita))
+    app.add_handler(CommandHandler("profilo", profilo))
+    app.add_handler(CommandHandler("salvaprofilo", salvaprofilo))
+    app.add_handler(CommandHandler("mioprofilo", mioprofilo))
+    app.add_handler(CommandHandler("aggiornatasso", aggiornatasso))
+    app.add_handler(CommandHandler("salvazona", salvazona))
+    app.add_handler(CommandHandler("miazona", miazona))
+    app.add_handler(CommandHandler("aggiornaprezzozona", aggiornaprezzozona))
+    app.add_handler(CommandHandler("salvamercato", salvamercato))
+    app.add_handler(CommandHandler("mercato", mercato))
+    app.add_handler(CommandHandler("storicomercato", storicomercato))
+    app.add_handler(CommandHandler("trendmercato", trendmercato))
+    app.add_handler(CommandHandler("aggiornamercato", aggiornamercato))
+    app.add_handler(CommandHandler("salvasoglia", salvasoglia))
+    app.add_handler(CommandHandler("miasoglia", miasoglia))
+    app.add_handler(CommandHandler("checkalert", checkalert))
+    app.add_handler(CommandHandler("testalert", testalert))
 
-app.run_polling()
+    return app
+
+
+if __name__ == "__main__":
+    crea_database()
+
+    app = crea_telegram_app(avvia_scheduler_attivo=True)
+
+    print("CasaBot avviato!")
+
+    app.run_polling()
